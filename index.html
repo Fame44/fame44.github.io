@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Farhan Ahmed — Portfolio 2026</title>
-  <meta name="description" content="Farhan Ahmed — Full-Stack Web Developer & CMS Architect with 12+ years of experience building WordPress, Shopify, React, Laravel, PHP, and interactive 3D web experiences." />
+  <title>Farhan Ahmed — Portfolio</title>
+  <meta name="description" content="Farhan Ahmed — Solution Architect, AI Developer & Full-Stack Web Developer building since 2012 with 20,000+ websites delivered across all major CMS platforms, React, Laravel, PHP, GSAP, Three.js, Framer, GoHighLevel (GHL), HubSpot, and Salesforce." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -177,7 +177,65 @@
     .chrome-right {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 14px;
+    }
+    .mobile-menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      background: rgba(8, 38, 53, 0.24);
+      backdrop-filter: blur(8px);
+      color: var(--white);
+      place-items: center;
+      cursor: pointer;
+    }
+    .site-chrome.on-paper .mobile-menu-btn {
+      border-color: rgba(16, 37, 52, 0.25);
+      background: rgba(242, 245, 239, 0.82);
+      color: var(--ink);
+    }
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      background: rgba(11, 27, 37, 0.96);
+      backdrop-filter: blur(14px);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.28s ease, visibility 0.28s ease;
+    }
+    .mobile-drawer.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .mobile-drawer a {
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .mobile-drawer-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: transparent;
+      color: var(--white);
+      font-size: 22px;
+      cursor: pointer;
     }
     .chrome-nav {
       display: flex;
@@ -387,8 +445,8 @@
     }
     .story-stats {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
       padding: 16px 0;
       margin: 16px 0 20px;
       border-top: 1px solid var(--line-soft);
@@ -1037,12 +1095,17 @@
       margin: 0 auto;
     }
     .modal-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(242, 245, 239, 0.96);
+      backdrop-filter: blur(8px);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 24px;
+      padding: 12px 0 20px;
       border-bottom: 1px solid rgba(16, 37, 52, 0.14);
-      margin-bottom: 36px;
+      margin-bottom: 32px;
     }
     .modal-kicker {
       font-size: 11px;
@@ -1060,6 +1123,8 @@
       font-weight: 700;
       letter-spacing: 1.5px;
       text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
       cursor: pointer;
     }
     .modal-grid {
@@ -1116,36 +1181,172 @@
       font-weight: 500;
       line-height: 1.5;
     }
+    .modal-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 26px 0 12px;
+    }
+    .modal-scope-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .modal-scope-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 14.5px;
+      line-height: 1.58;
+      color: #213744;
+    }
+    .modal-scope-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 7px;
+      height: 2px;
+      background: var(--ink);
+    }
+    .modal-outcome {
+      background: rgba(16, 37, 52, 0.06);
+      border-left: 3px solid var(--ink);
+      padding: 16px 18px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+    .modal-outcome strong {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
 
     /* Responsive Breakpoints */
     @media (max-width: 980px) {
       html { scroll-snap-type: y proximity; }
       .frame-rail { display: none; }
+      .chrome-nav, .chrome-loc { display: none; }
+      .mobile-menu-btn { display: grid; }
+      .site-chrome { padding: 14px 18px; }
+
       .story-section {
-        padding: 88px 24px 48px;
+        min-height: 100svh;
+        padding: 82px 18px 40px;
         align-items: end;
+      }
+      #about.story-section {
+        align-items: start;
+        padding-top: 84px;
       }
       .hero-grid {
         grid-template-columns: 1fr;
-        gap: 24px;
+        gap: 18px;
       }
-      .hero-spacer { display: none; }
+      .hero-title {
+        font-size: clamp(44px, 11.5vw, 68px);
+        margin-bottom: 12px;
+      }
+      .hero-role {
+        font-size: clamp(16px, 4.4vw, 21px);
+        margin-bottom: 16px;
+        max-width: 28ch;
+      }
+      .hero-spacer {
+        display: block;
+        height: 30svh;
+        min-height: 200px;
+        pointer-events: none;
+      }
+      .story-card,
       .resume-panel,
       .expertise-panel {
         width: 100%;
+        padding: 24px 20px 22px;
+        background: rgba(8, 38, 53, 0.46);
+      }
+      .story-card h2,
+      .resume-panel h2 {
+        font-size: clamp(30px, 8vw, 44px);
+        margin-bottom: 12px;
+      }
+      .story-card p,
+      .resume-list li {
+        font-size: 14.5px;
       }
       .expertise-grid {
         grid-template-columns: 1fr;
+        gap: 10px;
+        margin: 16px 0 22px;
       }
+      .frame-indicator {
+        display: none;
+      }
+
       section#work.portfolio {
-        padding: 84px 24px 0;
+        padding: 76px 18px 0;
+      }
+      .portfolio-header {
+        padding-bottom: 28px;
+        margin-bottom: 24px;
+        gap: 16px;
+      }
+      .portfolio-header h2 {
+        font-size: clamp(34px, 9.5vw, 56px);
+      }
+      .filter-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        padding-bottom: 4px;
+        margin-bottom: 24px;
+      }
+      .filter-bar::-webkit-scrollbar {
+        display: none;
+      }
+      .filter-btn {
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 10px 14px;
+        font-size: 11px;
       }
       .project-grid {
         grid-template-columns: 1fr;
+        gap: 18px;
+        margin-bottom: 56px;
+      }
+      .project-card {
+        aspect-ratio: 5 / 4;
+        padding: 22px 20px;
+      }
+      .card-index {
+        font-size: clamp(34px, 10vw, 52px);
+      }
+      .card-wordmark {
+        font-size: clamp(24px, 7.2vw, 38px);
+        margin-bottom: 8px;
+      }
+      .card-deliverables {
+        font-size: 11px;
+      }
+      .archive-section {
+        padding: 48px 0 68px;
       }
       .archive-row {
-        grid-template-columns: 44px 1fr;
-        gap: 8px 14px;
+        grid-template-columns: 36px 1fr;
+        gap: 6px 12px;
+        padding: 16px 6px;
+      }
+      .archive-name {
+        font-size: 17px;
       }
       .archive-desc,
       .archive-tag {
@@ -1153,23 +1354,37 @@
         justify-self: start;
       }
       footer.contact {
-        margin: 0 -24px;
-        padding: 72px 24px 44px;
+        margin: 0 -18px;
+        padding: 64px 18px 40px;
+      }
+      .contact-email {
+        font-size: clamp(24px, 6.8vw, 44px);
+        margin-bottom: 28px;
+      }
+      .contact-meta {
+        font-size: 13px;
+        gap: 16px;
       }
       .modal-grid {
         grid-template-columns: 1fr;
-        gap: 28px;
+        gap: 24px;
+      }
+      .modal-visual {
+        aspect-ratio: 4 / 3;
+        padding: 22px;
       }
       .project-modal {
-        padding: 24px 20px 44px;
+        padding: 0 18px 44px;
       }
-    }
-
-    @media (max-width: 560px) {
-      .site-chrome { padding: 16px 18px; }
-      .chrome-loc, .chrome-nav { display: none; }
-      .frame-indicator { right: 18px; bottom: 14px; }
-      .modal-dl-row { grid-template-columns: 1fr; gap: 4px; }
+      .modal-topbar {
+        padding: 16px 0;
+        margin-bottom: 22px;
+      }
+      .modal-dl-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+        padding: 12px 0;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1196,6 +1411,13 @@
   </div>
 
   <!-- Fixed Top Chrome -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <button class="mobile-drawer-close" id="mobile-drawer-close" type="button" aria-label="Close menu">×</button>
+    <a href="#about">Story</a>
+    <a href="#expertise">Practice</a>
+    <a href="#work">Selected Work</a>
+    <a href="#contact">Contact</a>
+  </div>
   <header class="site-chrome" id="site-chrome">
     <a href="#about" class="chrome-brand">Farhan Ahmed</a>
     <div class="chrome-right">
@@ -1206,6 +1428,13 @@
         <a href="#contact">Contact</a>
       </nav>
       <span class="chrome-loc">Available Worldwide</span>
+      <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="7" x2="21" y2="7"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="17" x2="21" y2="17"></line>
+        </svg>
+      </button>
       <button class="lab-toggle" id="lab-toggle" type="button" aria-label="Open Color Lab" aria-expanded="false">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="3"></circle>
@@ -1234,9 +1463,9 @@
     <section class="story-section is-active" id="about" data-frame="0">
       <div class="hero-grid">
         <div class="content-block">
-          <span class="kicker">Portfolio 2026</span>
+          <span class="kicker">Portfolio</span>
           <h1 class="hero-title">Farhan<br>Ahmed</h1>
-          <p class="hero-role">Full-Stack Web Developer &amp; CMS Architect</p>
+          <p class="hero-role">Solution Architect, AI Developer &amp; Full-Stack CMS Engineer</p>
           <div class="drag-cue">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="5 9 2 12 5 15"></polyline>
@@ -1253,81 +1482,82 @@
         <div class="hero-spacer" aria-hidden="true"></div>
 
         <div class="story-card content-block">
-          <span class="kicker">Remote &amp; On-Site Worldwide</span>
+          <span class="kicker">Remote &amp; On-Site Worldwide · Since 2012</span>
           <h2>About<br>Farhan</h2>
-          <p>A full-stack web developer with 12+ years of experience building client websites, online stores, custom portals, and interactive web applications for teams worldwide.</p>
-          <p>Previously served as Development Manager and CMS Manager leading teams of 10+ developers. Available for global remote collaborations and international on-site roles.</p>
+          <p>Solution Architect, AI Developer, and Full-Stack Engineer building web products since 2012 — with 20,000+ websites delivered across every major CMS, React, Laravel, PHP, GSAP, Three.js, and Framer.</p>
+          <p>Experienced in GoHighLevel (GHL), HubSpot, and Salesforce ecosystems, and previously led teams of 10+ developers as Development &amp; CMS Manager. Available worldwide for remote and international on-site roles.</p>
           <div class="story-stats">
-            <div><strong>12+</strong><span>Years Experience</span></div>
-            <div><strong>10+</strong><span>Developers Led</span></div>
+            <div><strong>2012</strong><span>Building Since</span></div>
+            <div><strong>20K+</strong><span>Websites Built</span></div>
+            <div><strong>10+</strong><span>Devs Led</span></div>
           </div>
           <a href="#leadership" class="story-link">Continue ↓</a>
         </div>
       </div>
     </section>
 
-    <!-- Frame 060: Leadership & Management -->
+    <!-- Frame 060: Leadership & Solution Architecture -->
     <section class="story-section" id="leadership" data-frame="60">
       <div class="chapter-wrap align-left">
         <article class="resume-panel">
-          <span class="kicker">Leadership · 12+ Years</span>
-          <h2>Development &amp; CMS Manager</h2>
-          <p class="resume-subtitle">Team Leadership, Architecture &amp; Delivery</p>
+          <span class="kicker">Since 2012 · Solution Architecture</span>
+          <h2>Solution Architect &amp; Dev Manager</h2>
+          <p class="resume-subtitle">20,000+ Websites Shipped · 10+ Developers Led</p>
           <ul class="resume-list">
-            <li>Led cross-functional teams of 10+ developers delivering high-volume agency and enterprise client portfolios.</li>
-            <li>Authored technical proposals, project scopes, and requirements documents from discovery through launch.</li>
-            <li>Built internal QA auditing systems and automated multi-site monitoring across 90+ active client websites.</li>
+            <li>Building production web systems since 2012, shipping over 20,000 websites across agencies, startups, and global enterprises.</li>
+            <li>Served as Development Manager and CMS Manager leading teams of 10+ developers, technical proposals, and end-to-end solution architecture.</li>
+            <li>Engineered internal QA auditing suites and automated multi-site monitoring across 90+ active client properties.</li>
           </ul>
           <a href="#platforms" class="story-link">Next chapter ↓</a>
         </article>
       </div>
     </section>
 
-    <!-- Frame 120: CMS & E-Commerce -->
+    <!-- Frame 120: All CMS Platforms & E-Commerce -->
     <section class="story-section" id="platforms" data-frame="120">
       <div class="chapter-wrap align-right">
         <article class="resume-panel">
-          <span class="kicker">CMS &amp; E-Commerce</span>
-          <h2>Websites &amp; Online Stores</h2>
-          <p class="resume-subtitle">WordPress, Shopify, Webflow, Wix &amp; Squarespace</p>
+          <span class="kicker">Every Major CMS · E-Commerce</span>
+          <h2>All CMS Platforms &amp; Stores</h2>
+          <p class="resume-subtitle">WordPress, Shopify, Webflow, Framer, Wix, Squarespace &amp; More</p>
           <ul class="resume-list">
-            <li>Engineered bespoke WordPress themes, custom plugins, and Elementor builds tailored to brand identity.</li>
-            <li>Launched high-converting Shopify and WooCommerce stores with subscriptions, Stripe billing, and custom checkouts.</li>
-            <li>Converted complex Figma and Canva brand systems into fast, responsive production storefronts.</li>
+            <li>Hands-on mastery across virtually every CMS to date — WordPress, WooCommerce, Shopify, Webflow, Framer, Wix, Squarespace, Drupal, Magento, and custom headless CMS builds.</li>
+            <li>Launched high-converting online stores with subscriptions, Stripe billing, custom checkouts, and pixel-accurate Figma/Canva conversions.</li>
+            <li>Built high-craft interactive sites with GSAP scroll choreography, Three.js WebGL scenes, and Framer motion systems.</li>
           </ul>
           <a href="#engineering" class="story-link">Next chapter ↓</a>
         </article>
       </div>
     </section>
 
-    <!-- Frame 180: Custom Web Apps & Portals -->
+    <!-- Frame 180: AI Development, Web Apps & Portals -->
     <section class="story-section" id="engineering" data-frame="180">
       <div class="chapter-wrap align-left">
         <article class="resume-panel">
-          <span class="kicker">Full-Stack Engineering</span>
-          <h2>Web Apps &amp; Portals</h2>
-          <p class="resume-subtitle">React, Laravel, PHP, MySQL &amp; Three.js</p>
+          <span class="kicker">AI Developer · Full-Stack Engineering</span>
+          <h2>AI Systems, Web Apps &amp; 3D</h2>
+          <p class="resume-subtitle">AI Workflows, React, Laravel, PHP, GSAP &amp; Three.js</p>
           <ul class="resume-list">
-            <li>Architected full-scale CRM, HRMS, workforce tracking, and project management platforms single-handedly.</li>
-            <li>Integrated third-party APIs, Google Sheets real-time sync, payment gateways, refunds, and chargeback logs.</li>
-            <li>Built interactive WebGL / Three.js 3D product configurators and architectural walkthroughs.</li>
+            <li>Designed AI-powered web tools and automated site-generation pipelines (such as SiteForge AI) alongside intelligent business workflows.</li>
+            <li>Architected full-scale CRM, HRMS, workforce tracking, and project management portals single-handedly in React, Laravel, and PHP.</li>
+            <li>Crafted interactive Three.js / WebGL 3D product configurators, container house walkthroughs, and GSAP-driven brand stories.</li>
           </ul>
           <a href="#performance" class="story-link">Next chapter ↓</a>
         </article>
       </div>
     </section>
 
-    <!-- Frame 240: Performance, Monitoring & Consulting -->
+    <!-- Frame 240: CRM Ecosystems, Automation & Consulting -->
     <section class="story-section" id="performance" data-frame="240">
       <div class="chapter-wrap align-right">
         <article class="resume-panel">
-          <span class="kicker">Present · Independent</span>
-          <h2>Freelance Consultant</h2>
-          <p class="resume-subtitle">Monitoring, Speed Optimization &amp; End-to-End Builds</p>
+          <span class="kicker">CRM &amp; RevOps · Global Consulting</span>
+          <h2>GHL, HubSpot &amp; Salesforce</h2>
+          <p class="resume-subtitle">Marketing Automation, Integrations &amp; Speed Optimization</p>
           <ul class="resume-list">
-            <li>Platform and hosting detection pipelines paired with automated SEO scoring and PageSpeed diagnostics.</li>
-            <li>Cloudflare performance tuning, clean deployment architecture, and reliable long-term maintenance.</li>
-            <li>Partnering directly with founders, agencies, and international teams to ship production software fast.</li>
+            <li>Deep implementation experience across GoHighLevel (GHL), HubSpot, and Salesforce — custom funnels, CRM pipelines, webhooks, and API integrations.</li>
+            <li>Built third-party API bridges, Google Sheets real-time sync, Stripe payment/refund/chargeback portals, and Cloudflare tuning.</li>
+            <li>Automated platform and hosting detection paired with PageSpeed diagnostics and technical SEO scoring.</li>
           </ul>
           <a href="#expertise" class="story-link">Selected practice ↓</a>
         </article>
@@ -1341,14 +1571,14 @@
           <span class="kicker">Selected Practice · Core Stack</span>
           <h2>Capabilities</h2>
           <div class="expertise-grid">
-            <div class="expertise-item"><span>01</span> Custom WordPress &amp; Elementor</div>
-            <div class="expertise-item"><span>02</span> Shopify &amp; WooCommerce Stores</div>
-            <div class="expertise-item"><span>03</span> React, Laravel &amp; PHP Portals</div>
-            <div class="expertise-item"><span>04</span> Webflow, Wix &amp; Squarespace</div>
-            <div class="expertise-item"><span>05</span> Interactive 3D &amp; WebGL (Three.js)</div>
-            <div class="expertise-item"><span>06</span> API, Stripe &amp; Google Sheets Sync</div>
-            <div class="expertise-item"><span>07</span> PageSpeed, SEO &amp; Site Monitoring</div>
-            <div class="expertise-item"><span>08</span> Proposals, Specs &amp; Team Leadership</div>
+            <div class="expertise-item"><span>01</span> Solution Architecture &amp; AI Development</div>
+            <div class="expertise-item"><span>02</span> All CMS Platforms (WP, Shopify, Webflow, Framer)</div>
+            <div class="expertise-item"><span>03</span> React, Laravel, PHP &amp; Custom Portals</div>
+            <div class="expertise-item"><span>04</span> GSAP, Three.js &amp; Interactive 3D Web</div>
+            <div class="expertise-item"><span>05</span> GoHighLevel (GHL), HubSpot &amp; Salesforce</div>
+            <div class="expertise-item"><span>06</span> E-Commerce, Subscriptions &amp; Stripe APIs</div>
+            <div class="expertise-item"><span>07</span> PageSpeed, SEO &amp; Multi-Site Monitoring</div>
+            <div class="expertise-item"><span>08</span> Technical Leadership &amp; Team Management</div>
           </div>
           <a href="#work" class="story-link">View selected work ↓</a>
         </article>
@@ -1361,10 +1591,10 @@
     <div class="portfolio-inner">
       <header class="portfolio-header">
         <div>
-          <p class="portfolio-kicker">Selected Work / 2020–2026</p>
+          <p class="portfolio-kicker">Selected Work / Since 2012 · 20,000+ Websites Delivered</p>
           <h2>Platforms, stores &amp; custom builds.</h2>
         </div>
-        <p class="portfolio-intro">A curated showcase of enterprise web apps, custom CMS websites, e-commerce stores, and interactive 3D experiences engineered end-to-end. Select any project to inspect details.</p>
+        <p class="portfolio-intro">A curated snapshot from 20,000+ websites, AI tools, enterprise web apps, CRM/GHL/HubSpot/Salesforce integrations, and Three.js / GSAP / Framer experiences built since 2012. Select any project to inspect details.</p>
       </header>
 
       <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
@@ -1379,8 +1609,8 @@
 
       <div class="archive-section">
         <div class="archive-header">
-          <h3>More Shipped Websites &amp; Client Builds</h3>
-          <p>Additional production websites, portals, and custom themes developed across industries</p>
+          <h3>More Shipped Websites, Client Builds &amp; Many More</h3>
+          <p>A small sample from 20,000+ websites, CMS builds, AI tools, and GHL / HubSpot / Salesforce implementations shipped since 2012 — and many more</p>
         </div>
         <div class="archive-list" id="archive-list"></div>
       </div>
@@ -1392,7 +1622,7 @@
         <p class="contact-kicker">Start a Conversation</p>
         <a href="mailto:faddyer@gmail.com" class="contact-email">faddyer@gmail.com</a>
         <div class="contact-meta">
-          <div>Farhan Ahmed — Full-Stack Web Developer &amp; CMS Architect · Available Worldwide (Remote &amp; On-Site)</div>
+          <div>Farhan Ahmed — Solution Architect, AI Developer &amp; Full-Stack CMS Engineer (Since 2012 · 20,000+ Websites) · Available Worldwide (Remote &amp; On-Site)</div>
           <div class="contact-links">
             <a href="https://linkedin.com/in/farhan-ahmed-9b4695a7" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
             <a href="https://github.com/fame44" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
@@ -1480,8 +1710,13 @@
             <div class="modal-dl-row"><dt>Category</dt><dd id="modal-category"></dd></div>
             <div class="modal-dl-row"><dt>Role</dt><dd id="modal-role"></dd></div>
             <div class="modal-dl-row"><dt>Tech Stack</dt><dd id="modal-stack"></dd></div>
-            <div class="modal-dl-row"><dt>Highlights</dt><dd id="modal-highlights"></dd></div>
           </dl>
+          <div class="modal-section-label">Project Scope &amp; Deliverables</div>
+          <ul class="modal-scope-list" id="modal-scope"></ul>
+          <div class="modal-outcome">
+            <strong>Architecture &amp; Business Impact</strong>
+            <span id="modal-highlights"></span>
+          </div>
         </div>
       </div>
     </div>
@@ -1510,10 +1745,16 @@
           deliverables: 'React · Laravel · Project Management & CRM',
           theme: 'theme-coastal',
           artType: 'circle',
-          role: 'Sole Full-Stack Architect & Developer',
-          stack: 'React, Laravel, PHP, MySQL, REST API',
-          summary: 'An enterprise project management and CRM platform engineered single-handedly with React and Laravel to unify client pipelines, task boards, team assignments, and billing workflows.',
-          highlights: 'Role-based access control, real-time project tracking, client portals, and modular CRM architecture.'
+          role: 'Sole Solution Architect & Full-Stack Developer',
+          stack: 'React, Laravel, PHP 8, MySQL, REST API, Role-Based Auth',
+          summary: 'An end-to-end enterprise project management and CRM platform engineered single-handedly to replace fragmented spreadsheets and disconnected agency tools with one unified operational workspace.',
+          scope: [
+            'Designed a multi-role permission engine covering Super Admins, Project Managers, Developers, and external Client accounts.',
+            'Built interactive Kanban & milestone task boards with subtask dependencies, time logs, file attachments, and real-time status pipelines.',
+            'Engineered a full CRM module tracking leads, deal stages, proposals, client communications, and automated invoice/billing schedules.',
+            'Architected a modular Laravel REST API paired with a fast React SPA frontend for zero-reload workflow navigation.'
+          ],
+          highlights: 'Consolidated sales pipeline, client delivery, and team accountability into a single self-hosted SaaS platform capable of managing concurrent agency portfolios.'
         },
         {
           id: 'rightontime',
@@ -1525,10 +1766,16 @@
           deliverables: 'Laravel · HTML · HR & Attendance System',
           theme: 'theme-sunlit',
           artType: 'block',
-          role: 'Sole Full-Stack Developer',
-          stack: 'Laravel, PHP, MySQL, JavaScript, Responsive UI',
-          summary: 'A complete Human Resource Management System built single-handedly for teams that run on the clock — covering attendance, shift schedules, leave approvals, payroll records, and employee self-service.',
-          highlights: 'Automated shift & attendance tracking, payroll-ready reporting, and clean multi-role HR dashboards.'
+          role: 'Sole Full-Stack Architect & Developer',
+          stack: 'Laravel, PHP, MySQL, JavaScript, Responsive Dashboards',
+          summary: 'A production Human Resource Management System built single-handedly for shift-driven organizations and agencies that run on strict attendance, leave, and payroll accuracy.',
+          scope: [
+            'Built real-time clock-in / clock-out attendance tracking with late arrival thresholds, break logs, and overtime calculations.',
+            'Developed shift scheduling, multi-level leave request & approval workflows, and public holiday calendar management.',
+            'Created automated monthly attendance summaries and payroll-ready export sheets for HR and finance teams.',
+            'Delivered dedicated Employee Self-Service and HR Manager portals with clean audit trails and role isolation.'
+          ],
+          highlights: 'Eliminated manual spreadsheet reconciliation and gave operations leaders live visibility into daily team attendance, shift coverage, and payroll readiness.'
         },
         {
           id: 'coolstud',
@@ -1540,29 +1787,20 @@
           deliverables: 'Three.js · GSAP · Phase Change E-Commerce',
           theme: 'theme-mineral',
           artType: 'pill',
-          role: 'Full-Stack & Interactive Developer',
-          stack: 'HTML5, Tailwind CSS, GSAP, Interactive 3D, Stripe Checkout',
-          summary: 'A high-impact product showcase and online store for phase change biological shipping containers, featuring scroll-animated 3D bottle storytelling, species compatibility guides, and a slide-out cart drawer.',
-          highlights: 'Scroll-choreographed hero visuals, particle effects, interactive FAQ accordion, and conversion-focused shop flow.'
-        },
-        {
-          id: 'tracker-hub',
-          num: '04',
-          year: '2026',
-          title: 'Tracker Hub',
-          category: 'apps',
-          categoryLabel: 'Site Monitoring & PageSpeed Suite',
-          deliverables: 'WordPress Plugin · PHP · Google Sheets Sync',
-          theme: 'theme-editorial',
-          artType: 'grid',
-          role: 'Lead Systems Architect',
-          stack: 'PHP, Custom WordPress Plugin, Google Sheets API, PageSpeed Insights API',
-          summary: 'A centralized monitoring architecture pairing a lightweight WordPress plugin with a PHP dashboard to track uptime, hosting providers, CMS platforms, SEO scores, and PageSpeed metrics across 90+ client sites.',
-          highlights: 'Automated platform & hosting detection, cached PageSpeed audits, email alerting, and live Google Sheets sync.'
+          role: 'Lead Frontend & E-Commerce Developer',
+          stack: 'HTML5, Tailwind CSS, GSAP, Interactive 3D / Canvas, Stripe Checkout',
+          summary: 'A flagship product storytelling website and online store for Cool Stud’s bio-friendly phase change shipping containers serving equine, canine, and bovine reproductive professionals.',
+          scope: [
+            'Engineered a cinematic hero with background video, particle canvas, and scroll-choreographed product visuals showcasing thermal protection.',
+            'Built an interactive slide-out shopping cart drawer with live quantity updates, subtotal calculation, and Stripe checkout integration.',
+            'Structured industry-specific sections (Equine, Canine, Bovine), sustainability impact metrics, testimonials, and an interactive FAQ accordion.',
+            'Optimized responsive performance and micro-interactions so scientific thermal specs feel effortless to understand and purchase.'
+          ],
+          highlights: 'Elevated a specialized biotech shipping product into a modern, conversion-ready D2C brand experience with interactive storytelling.'
         },
         {
           id: 'luxcon-3d',
-          num: '05',
+          num: '04',
           year: '2026',
           title: 'Luxcon 3D',
           category: '3d',
@@ -1570,14 +1808,20 @@
           deliverables: 'Three.js · WebGL · Container House & Office',
           theme: 'theme-night',
           artType: 'circle',
-          role: 'Creative WebGL Developer',
-          stack: 'Three.js, WebGL, GLSL / PBR Materials, Interactive Camera Controls',
-          summary: 'Interactive 3D architectural walkthroughs for modular container homes and 40ft Solar Standard Office spaces, allowing buyers to inspect layouts, materials, and spatial scale directly in the browser.',
-          highlights: 'Smooth camera transitions, custom 3D floor-plan navigation, and zero-plugin browser performance.'
+          role: 'Creative 3D & WebGL Developer',
+          stack: 'Three.js, WebGL, PBR Materials, Custom Camera & Floor-Plan Controls',
+          summary: 'Interactive browser-based 3D architectural walkthroughs for Luxcon modular container homes and 40ft Solar Standard Office units — letting prospects explore layouts in real time without installing plugins.',
+          scope: [
+            'Engineered interactive 3D spatial walkthrough scenes with smooth orbit, interior camera transitions, and room-to-room hotspots.',
+            'Configured realistic architectural lighting, shadows, and PBR material finishes for steel frames, wood interiors, and glazing.',
+            'Built a 3D Floor v2 viewer allowing buyers to inspect spatial dimensions, furniture placement, and solar office configurations.',
+            'Tuned geometry and draw calls for smooth 60fps interaction across both desktop and mobile browsers.'
+          ],
+          highlights: 'Transformed static architectural floor plans into an immersive, self-guided 3D sales tool that accelerates buyer confidence.'
         },
         {
           id: 'sqa-platform',
-          num: '06',
+          num: '05',
           year: '2026',
           title: 'SQA & QA Audit',
           category: 'apps',
@@ -1585,14 +1829,20 @@
           deliverables: 'PHP · QA Auditing Tool · Scoring Engine',
           theme: 'theme-festival',
           artType: 'block',
-          role: 'Full-Stack Developer',
-          stack: 'PHP, MySQL, Custom Scoring Workflows, Reporting Dashboard',
-          summary: 'An internal PHP quality assurance auditing platform built for QA agents and managers to run structured checklists, track compliance scores, log defects, and generate team performance reports.',
-          highlights: 'Customizable audit templates, agent scoring history, and instant pass/fail executive summaries.'
+          role: 'Full-Stack Architect & Developer',
+          stack: 'PHP, MySQL, Modular Scoring Engine, Executive Reporting UI',
+          summary: 'An internal quality assurance auditing platform built for QA teams and delivery managers to standardize website & software release checks, score agent work, and track defect resolution.',
+          scope: [
+            'Built configurable QA audit checklists covering UI/UX, responsiveness, SEO, performance, security, and functional sign-off.',
+            'Implemented weighted scoring logic, pass/fail thresholds, defect severity tagging, and screenshot/note attachments.',
+            'Created historical agent scorecards and team performance analytics to spot recurring quality gaps early.',
+            'Streamlined sign-off workflows between QA auditors, developers, and project managers prior to client handover.'
+          ],
+          highlights: 'Standardized agency release quality across high-volume builds and significantly reduced post-launch client revision cycles.'
         },
         {
           id: 'sleekhive-wfh',
-          num: '07',
+          num: '06',
           year: '2026',
           title: 'SleekHive WFH',
           category: 'apps',
@@ -1601,28 +1851,40 @@
           theme: 'theme-coastal',
           artType: 'pill',
           role: 'Full-Stack Developer',
-          stack: 'React, PHP REST API, MySQL, Real-Time Dashboards',
-          summary: 'A work-from-home operations and productivity platform enabling distributed teams to log sessions, monitor active tasks, manage shift schedules, and review daily output metrics.',
-          highlights: 'Live team presence view, shift timesheets, and streamlined manager approvals.'
+          stack: 'React, PHP REST API, MySQL, Live Session & Timesheet Engine',
+          summary: 'A remote workforce operations and productivity portal engineered for distributed teams to manage work-from-home sessions, active task tracking, shift logs, and daily output reviews.',
+          scope: [
+            'Built live session timers, break tracking, and daily work-log submissions for remote staff across time zones.',
+            'Developed a manager visibility dashboard displaying active team presence, logged hours, and task completion rates.',
+            'Integrated automated timesheet approvals, attendance exports, and exception flags for missed check-ins.',
+            'Designed a clean, low-friction React interface backed by a secure PHP & MySQL API.'
+          ],
+          highlights: 'Gave remote-first leadership transparent daily operational visibility without slowing down individual contributors.'
         },
         {
           id: 'siteforge-ai',
-          num: '08',
+          num: '07',
           year: '2026',
           title: 'SiteForge AI',
           category: 'apps',
           categoryLabel: 'AI Website Builder Tool',
-          deliverables: 'Brief-to-Code · Live Preview · ZIP Export',
+          deliverables: 'AI Pipeline · Live Preview · ZIP Export',
           theme: 'theme-sunlit',
           artType: 'grid',
-          role: 'Creator & Full-Stack Engineer',
-          stack: 'JavaScript, PHP / Node, Live Sandbox Preview, ZIP Packaging',
-          summary: 'An automated website generation workflow that transforms a client brief into complete, structured website files with instant live preview and one-click ZIP download.',
-          highlights: 'Rapid client prototyping, clean multi-file scaffolding, and instant downloadable production bundles.'
+          role: 'Creator, AI Developer & Solution Architect',
+          stack: 'AI Generation Workflows, JavaScript, PHP / Node, Live Sandbox, ZIP Packager',
+          summary: 'An AI-powered rapid website generation tool that converts a plain-English client brief into structured, multi-file production website code with instant live preview and one-click ZIP export.',
+          scope: [
+            'Architected a structured prompt-to-code pipeline that generates semantic HTML, responsive CSS, and interactive JS from a client scope.',
+            'Built an instant in-browser live sandbox preview so agencies and founders can inspect layout, copy, and responsiveness immediately.',
+            'Implemented clean multi-file bundling and one-click ZIP download ready for deployment on any standard host.',
+            'Designed iterative refinement controls to adjust brand colors, sections, and content without manual boilerplate coding.'
+          ],
+          highlights: 'Compressed initial client prototype turnaround from several days down to minutes while keeping clean, editable output code.'
         },
         {
           id: 'wedding-sheema',
-          num: '09',
+          num: '08',
           year: '2026',
           title: 'Events by Sheema',
           category: 'websites',
@@ -1630,14 +1892,20 @@
           deliverables: 'Design Showcase · WordPress Blueprint · Booking',
           theme: 'theme-editorial',
           artType: 'circle',
-          role: 'Web Designer & CMS Developer',
-          stack: 'WordPress, Custom Theme Architecture, Responsive Galleries, Inquiry Workflows',
-          summary: 'An editorial luxury wedding and event design showcase built to highlight bespoke floral installations, curated event packages, and seamless client consultation bookings.',
-          highlights: 'Refined editorial typography, visual portfolio galleries, and streamlined WordPress content editing.'
+          role: 'Web Designer & CMS Architect',
+          stack: 'WordPress, Custom Theme Blueprint, Editorial Galleries, Consultation Forms',
+          summary: 'An editorial luxury wedding and event design website crafted for Wedding Events by Sheema to showcase bespoke floral artistry, stage architecture, and curated celebration packages.',
+          scope: [
+            'Designed an image-led editorial visual hierarchy highlighting high-resolution wedding installations and signature event portfolios.',
+            'Architected a reusable WordPress blueprint allowing the client to publish new galleries, testimonials, and seasonal packages without code.',
+            'Built structured consultation & event-date inquiry forms capturing venue, guest count, and styling preferences.',
+            'Optimized heavy visual media for fast mobile browsing without sacrificing luxury photography crispness.'
+          ],
+          highlights: 'Positioned the brand for higher-ticket luxury wedding inquiries with an effortless self-managed CMS.'
         },
         {
           id: 'pit-circle',
-          num: '10',
+          num: '09',
           year: '2026',
           title: 'The Pit Circle',
           category: 'websites',
@@ -1645,14 +1913,20 @@
           deliverables: 'Brand Website · Heritage Flavors, Modern Fire',
           theme: 'theme-festival',
           artType: 'pill',
-          role: 'Frontend & Full-Stack Developer',
-          stack: 'React, PHP CMS, Responsive Storytelling, Custom Menus',
-          summary: 'A bold, atmospheric digital flagship for The Pit Circle — celebrating heritage fire-cooked flavors with rich visual storytelling, interactive menu exploration, and direct reservation inquiries.',
-          highlights: 'High-contrast culinary aesthetic, fast responsive grid, and database-driven menu management.'
+          role: 'Full-Stack Web Developer',
+          stack: 'React, PHP CMS, Responsive Storytelling, Dynamic Menu System',
+          summary: 'A bold, atmospheric digital flagship for The Pit Circle — celebrating heritage fire-cooked flavors with rich visual storytelling, dynamic menu exploration, and direct catering/table inquiries.',
+          scope: [
+            'Crafted a high-contrast culinary aesthetic pairing moody fire-inspired visuals with crisp editorial typography.',
+            'Built a database-driven menu and specials showcase so kitchen updates publish live in seconds.',
+            'Implemented direct event catering and reservation inquiry flows with instant lead capture.',
+            'Delivered fast mobile-first navigation tailored for on-the-go diners checking menus and hours.'
+          ],
+          highlights: 'Created a memorable hospitality brand experience that drives both walk-in dining and private catering bookings.'
         },
         {
           id: 'island-sharks',
-          num: '11',
+          num: '10',
           year: '2026',
           title: 'Island Sharks Taxi',
           category: 'websites',
@@ -1661,13 +1935,19 @@
           theme: 'theme-mineral',
           artType: 'block',
           role: 'Full-Stack Web Developer',
-          stack: 'React, PHP API, Custom Booking System, Mobile-First UI',
-          summary: 'A dedicated transportation and airport transfer website for Martha’s Vineyard, supporting island taxi reservations, ferry pickups, and wedding group transport scheduling.',
-          highlights: 'Instant ride & event inquiry forms, mobile-optimized booking experience, and local SEO structure.'
+          stack: 'React, PHP API, Custom Booking Workflow, Local SEO Architecture',
+          summary: 'A dedicated transportation and transfer booking website for Martha’s Vineyard — serving airport pickups, ferry terminal transfers, island tours, and multi-vehicle wedding group logistics.',
+          scope: [
+            'Built streamlined ride & group transfer reservation forms supporting flight/ferry arrival times, passenger counts, and pickup zones.',
+            'Structured dedicated service landing pages for Airport Transfers, Ferry Pickups, and Wedding Transportation to capture local search traffic.',
+            'Engineered a backend lead & booking management workflow so dispatchers receive structured trip requests immediately.',
+            'Optimized mobile UX for travelers booking rides directly from ferries and airport terminals.'
+          ],
+          highlights: 'Increased direct online ride and wedding-shuttle bookings with a frictionless mobile-first booking flow.'
         },
         {
           id: 'afrobrands-simplyusa',
-          num: '12',
+          num: '11',
           year: '2026',
           title: 'AfroBrands & Simply USA',
           category: 'ecommerce',
@@ -1675,103 +1955,207 @@
           deliverables: 'Shopify · WooCommerce · Custom Brand Stores',
           theme: 'theme-night',
           artType: 'grid',
-          role: 'E-Commerce Developer',
-          stack: 'Shopify, WooCommerce, WordPress, Stripe, Custom Theme Code',
-          summary: 'Direct-to-consumer e-commerce storefronts for AfroBrands (premium flushable wipes) and Simply U.S.A. (American-made goods), engineered for speed, storytelling, and frictionless checkout.',
-          highlights: 'Custom product pages, subscription & bundle readiness, mobile checkout polish, and Canva-to-WP conversions.'
+          role: 'E-Commerce Architect & Theme Developer',
+          stack: 'Shopify, WooCommerce, WordPress, Stripe, Custom Liquid & PHP Themes',
+          summary: 'Direct-to-consumer e-commerce storefronts engineered for AfroBrands (premium flushable wipes) and Simply U.S.A. (American-made consumer goods), built for brand storytelling and high checkout conversion.',
+          scope: [
+            'Developed custom-coded storefronts translating brand identity and Canva/Figma layouts into fast, responsive product pages.',
+            'Configured variant selectors, bundle pricing, subscription-ready product structures, and streamlined Stripe/Shopify checkouts.',
+            'Built trust-focused merchandising sections including ingredient/origin highlights, customer reviews, and mobile sticky buy bars.',
+            'Optimized Core Web Vitals, SEO metadata, and collection filtering for organic and paid-ad landing traffic.'
+          ],
+          highlights: 'Delivered polished, conversion-engineered D2C stores ready to scale paid acquisition and repeat customer orders.'
+        },
+        {
+          id: 'dokkaebi-3d',
+          num: '12',
+          year: '2026',
+          title: 'Dokkaebi 3D',
+          category: '3d',
+          categoryLabel: 'Interactive 3D Try-The-Look Experience',
+          deliverables: 'Three.js · WebGL · Virtual Try-On & 3D Commerce',
+          theme: 'theme-coastal',
+          artType: 'circle',
+          role: 'Creative 3D & Full-Stack Developer',
+          stack: 'Three.js, WebGL, GSAP, Interactive Camera & Real-Time Material Controls',
+          summary: 'An interactive 3D “Try the Look” commerce showcase for Dokkaebi, allowing shoppers to inspect stylized 3D assets, swap looks and finishes in real time, and interact directly with spatial product previews in the browser.',
+          scope: [
+            'Built a real-time Three.js WebGL stage with smooth 360° orbit inspection, studio lighting, and responsive viewport framing.',
+            'Implemented instant look-switching and material/color customization controls with smooth GSAP camera transitions.',
+            'Engineered a clean, floating HUD interface so users can toggle looks effortlessly on both desktop and touch devices.',
+            'Optimized 3D asset loading and frame pacing for crisp, lag-free browser interaction.'
+          ],
+          highlights: 'Demonstrated next-generation interactive 3D commerce that boosts product engagement far beyond static product photography.'
         }
       ];
 
       const ARCHIVE_PROJECTS = [
         {
           num: '13',
-          title: 'River City Home Improvements LLC',
-          tag: 'Contractor Website',
-          category: 'websites',
-          desc: 'Custom industrial-grade contractor website for Columbus, GA with lead capture and project showcases.',
-          role: 'Custom WordPress & Frontend Developer',
-          stack: 'WordPress, Custom Theme, Local SEO, Lead Forms',
-          highlights: 'Bold industrial dark/light aesthetic, service area landing sections, and instant estimate requests.'
+          title: 'Tracker Hub',
+          tag: 'Site Monitoring & PageSpeed Suite',
+          category: 'apps',
+          desc: 'Centralized agency monitoring ecosystem pairing a custom WordPress plugin with a PHP control hub to audit and monitor 90+ live client websites.',
+          role: 'Solution Architect & Lead PHP Developer',
+          stack: 'PHP, Custom WordPress Plugin, Google Sheets API, PageSpeed Insights API',
+          scope: [
+            'Built a custom WordPress telemetry plugin reporting core/plugin versions, PHP health, SSL status, and uptime heartbeats.',
+            'Developed automated CMS platform and hosting provider detection alongside scheduled Google PageSpeed Insights & SEO scoring.',
+            'Engineered two-way Google Sheets synchronization and cached API responses so account managers always see fresh fleet metrics.',
+            'Implemented automated email alert logging for downtime, broken builds, or sudden PageSpeed regressions.'
+          ],
+          highlights: 'Cut agency maintenance audit time from days of manual checks to an automated live dashboard covering ~90 production websites.'
         },
         {
           num: '14',
-          title: 'Titan Asset Acquisition & Management',
-          tag: 'Corporate & Real Estate',
+          title: 'River City Home Improvements LLC',
+          tag: 'Contractor Website',
           category: 'websites',
-          desc: 'Executive corporate web presence for real estate asset acquisition and portfolio management.',
-          role: 'Full-Stack Web Developer',
-          stack: 'HTML5, Modern CSS, PHP CMS, Responsive Architecture',
-          highlights: 'Authoritative corporate typography, investor-ready structure, and clean inquiry routing.'
+          desc: 'Custom industrial-grade contractor website for Columbus, GA with structured service showcases and estimate lead capture.',
+          role: 'Custom WordPress & Frontend Developer',
+          stack: 'WordPress, Custom Theme, Local SEO, Estimate Funnel',
+          scope: [
+            'Designed a bold, trustworthy contractor identity tailored for residential remodeling and home improvement clients in Columbus, GA.',
+            'Built dedicated service pages, before/after project showcases, and fast mobile estimate request forms.',
+            'Implemented local SEO schema and clean WordPress editing so the owner can add completed projects effortlessly.'
+          ],
+          highlights: 'Turned local search visitors into qualified remodeling estimate requests with a rugged, credible digital presence.'
         },
         {
           num: '15',
-          title: 'CRM & Chargeback Portal',
-          tag: 'PHP Web App',
-          category: 'apps',
-          desc: 'Internal PHP CRM handling user roles, leads, payments, refunds, chargebacks, and full activity logs.',
-          role: 'Lead PHP Developer',
-          stack: 'PHP, MySQL, Role Permissions, Payment & Refund Ledgers',
-          highlights: 'Audit-ready activity trails, dispute/chargeback tracking, and multi-tier staff permissions.'
+          title: 'Titan Asset Acquisition & Management',
+          tag: 'Corporate & Real Estate',
+          category: 'websites',
+          desc: 'Executive corporate web presence for real estate asset acquisition, investment strategy, and portfolio management.',
+          role: 'Full-Stack Web Developer',
+          stack: 'HTML5, Modern CSS, PHP CMS, Responsive Corporate Architecture',
+          scope: [
+            'Built an authoritative institutional layout communicating acquisition criteria, portfolio stewardship, and leadership credentials.',
+            'Structured investor and property-owner inquiry workflows with clean backend routing.',
+            'Ensured crisp typography, rapid load times, and executive polish across desktop and mobile.'
+          ],
+          highlights: 'Established immediate institutional credibility for commercial and residential real estate partners.'
         },
         {
           num: '16',
-          title: 'The Circuit Bowling Association',
-          tag: 'Championship Hub',
+          title: 'CRM & Chargeback Portal',
+          tag: 'PHP Web App',
           category: 'apps',
-          desc: 'League and tournament hub built for competitive bowling standings, schedules, and event registration.',
-          role: 'Full-Stack Developer',
-          stack: 'React, Modern CSS, Dynamic Standings & Event Management',
-          highlights: 'Clean tournament brackets, responsive mobile schedule cards, and fast navigation.'
+          desc: 'Internal PHP CRM handling user roles, leads, payments, refunds, chargebacks, and complete financial activity logs.',
+          role: 'Lead PHP Developer & Architect',
+          stack: 'PHP 8, MySQL, Role Permissions, Payment & Refund Ledgers',
+          scope: [
+            'Engineered multi-tier role permissions for sales reps, billing specialists, and operations admins.',
+            'Built end-to-end payment, partial/full refund, and chargeback dispute tracking with evidence attachments.',
+            'Implemented immutable user activity logs so every status change and financial action is fully auditable.'
+          ],
+          highlights: 'Reduced chargeback response times and gave finance teams a single source of truth for revenue & dispute tracking.'
         },
         {
           num: '17',
+          title: 'The Circuit Bowling Association',
+          tag: 'Championship Hub',
+          category: 'apps',
+          desc: 'League and tournament hub built for competitive bowling standings, event schedules, and player registration.',
+          role: 'Full-Stack Developer',
+          stack: 'React, Modern CSS, Dynamic Standings & Event Management',
+          scope: [
+            'Built live tournament schedules, division standings tables, and championship event cards.',
+            'Designed a responsive mobile-first experience for players checking brackets and results at the alley.',
+            'Structured clean registration and sponsor highlight sections.'
+          ],
+          highlights: 'Modernized league operations with a fast, engaging digital hub for competitors and spectators.'
+        },
+        {
+          num: '18',
           title: 'WINGS — Women In Insurance',
           tag: 'Networking Community',
           category: 'websites',
           desc: 'Professional networking and consulting platform for Women In Insurance Networking Group.',
           role: 'Web Developer & CMS Specialist',
           stack: 'Custom CMS, Event Listings, Member Resources',
-          highlights: 'Editorial clarity, event highlights, and streamlined membership outreach.'
-        },
-        {
-          num: '18',
-          title: 'The Traveling Veteran',
-          tag: 'Travel & Editorial',
-          category: 'websites',
-          desc: 'Story-driven travel platform and resource hub tailored for veteran explorers and adventures.',
-          role: 'Full-Stack Web Developer',
-          stack: 'Custom CMS, Editorial Layouts, Media Galleries',
-          highlights: 'Crisp destination storytelling, fast image loading, and intuitive content publishing.'
+          scope: [
+            'Crafted a welcoming editorial layout highlighting mission, leadership, and industry networking events.',
+            'Built event announcement blocks, membership inquiry forms, and sponsor showcases.',
+            'Configured intuitive CMS administration for non-technical community organizers.'
+          ],
+          highlights: 'Strengthened member engagement and simplified event promotion across the insurance networking community.'
         },
         {
           num: '19',
-          title: 'Mr. Clean Solar',
-          tag: 'Home Services',
+          title: 'The Traveling Veteran',
+          tag: 'Travel & Editorial',
           category: 'websites',
-          desc: 'Conversion-focused website for professional solar panel cleaning and efficiency maintenance.',
-          role: 'Web Developer',
-          stack: 'Custom Frontend, Quote Funnel, SEO Optimization',
-          highlights: 'Clear before/after value framing, fast mobile UX, and direct quote capture.'
+          desc: 'Story-driven travel platform and resource hub tailored for veteran explorers and adventure storytelling.',
+          role: 'Full-Stack Web Developer',
+          stack: 'Custom CMS, Editorial Layouts, Media Galleries',
+          scope: [
+            'Built clean editorial story templates, destination guides, and responsive photography galleries.',
+            'Structured newsletter signup and community engagement pathways.',
+            'Optimized media delivery and reading typography for long-form travel articles.'
+          ],
+          highlights: 'Delivered an authentic, easy-to-publish travel publication built for growing readership.'
         },
         {
           num: '20',
+          title: 'Mr. Clean Solar',
+          tag: 'Home Services',
+          category: 'websites',
+          desc: 'Conversion-focused website for professional solar panel cleaning and energy-efficiency maintenance.',
+          role: 'Web Developer',
+          stack: 'Custom Frontend, Quote Funnel, Local SEO Optimization',
+          scope: [
+            'Highlighted measurable solar output gains from routine panel cleaning with clear service tiers.',
+            'Built a fast quote-request funnel for residential and commercial solar array owners.',
+            'Optimized page speed and local search structure for regional lead generation.'
+          ],
+          highlights: 'Streamlined residential and commercial solar maintenance bookings with clear value messaging.'
+        },
+        {
+          num: '21',
           title: 'Membership & Subscription Architecture',
           tag: 'WooCommerce · Stripe',
           category: 'ecommerce',
           desc: 'Planned subscription tiers and timed drip-content release system built with WooCommerce and Stripe.',
-          role: 'E-Commerce Architect',
+          role: 'E-Commerce Solution Architect',
           stack: 'WordPress, WooCommerce Subscriptions, Stripe Webhooks',
-          highlights: 'Automated recurring billing, gated member content schedules, and clean upgrade flows.'
+          scope: [
+            'Architected multi-tier recurring membership plans with automated Stripe billing and renewal webhooks.',
+            'Designed timed drip-content schedules unlocking courses, articles, and downloads by member tenure.',
+            'Built self-service member account upgrades, downgrades, and cancellation-retention flows.'
+          ],
+          highlights: 'Created a predictable recurring-revenue membership engine with zero manual content gating.'
         },
         {
-          num: '21',
-          title: 'Dokkaebi 3D · Weather & Tides · Client Suite',
-          tag: '3D & Specialty Builds',
-          category: '3d',
-          desc: 'Interactive 3D virtual try-on demos, live weather & tide dashboards, Coach Gary Waters, SMS Home Care, and Soltera.',
+          num: '22',
+          title: 'Weather & Tides · Coach Gary Waters · Client Suite',
+          tag: 'Web Apps & Client Builds',
+          category: 'websites',
+          desc: 'Live weather & tide dashboards, Coach Gary Waters, SMS Home Care, Soltera, and bespoke brand websites.',
           role: 'Full-Stack & Interactive Developer',
-          stack: 'Three.js, React, PHP, Weather APIs, Custom CMS',
-          highlights: 'Diverse rapid-delivery web apps spanning 3D commerce, real-time APIs, healthcare, and coaching.'
+          stack: 'React, PHP, Weather & Tide APIs, Custom CMS, GSAP',
+          scope: [
+            'Integrated real-time marine weather & tide forecast APIs into clean visual dashboards.',
+            'Built custom brand and service websites across executive coaching, home healthcare, and clean energy.',
+            'Delivered responsive, fast-loading builds tailored to each client’s conversion and branding goals.'
+          ],
+          highlights: 'Demonstrates cross-industry versatility from real-time data apps to healthcare and personal brands.'
+        },
+        {
+          num: '20K+',
+          title: 'And Many More — 20,000+ Websites Since 2012',
+          tag: 'All CMS · GHL · HubSpot · Salesforce',
+          category: 'websites',
+          desc: 'Over 20,000 production websites, stores, AI tools, and CRM/RevOps funnels built since 2012 across every major CMS, Framer, GSAP, Three.js, React, Laravel, PHP, GoHighLevel (GHL), HubSpot, and Salesforce.',
+          role: 'Solution Architect · AI Developer · Full-Stack CMS Engineer',
+          stack: 'All Major CMS Platforms, React, Laravel, PHP, GSAP, Three.js, Framer, GoHighLevel (GHL), HubSpot, Salesforce',
+          scope: [
+            'Delivered 20,000+ client websites across WordPress, Shopify, Webflow, Framer, Wix, Squarespace, Drupal, Magento, and custom PHP/React stacks since 2012.',
+            'Built high-converting CRM & marketing automation ecosystems in GoHighLevel (GHL), HubSpot, and Salesforce with custom API/webhook bridges.',
+            'Led teams of 10+ developers as Development & CMS Manager, owning proposals, technical architecture, QA standards, and on-time delivery.',
+            'Engineered AI-powered web tools and interactive GSAP / Three.js experiences for international brands and agencies.'
+          ],
+          highlights: 'Proven 14-year track record combining enterprise solution architecture, agency-scale execution, and modern AI & 3D web engineering.'
         }
       ];
 
@@ -1823,7 +2207,7 @@
         `;
         row.addEventListener('click', () => openModal({
           num: p.num,
-          year: '2025–2026',
+          year: 'Since 2012',
           title: p.title,
           categoryLabel: p.tag,
           deliverables: p.stack,
@@ -1832,6 +2216,7 @@
           role: p.role,
           stack: p.stack,
           summary: p.desc,
+          scope: p.scope || [],
           highlights: p.highlights
         }));
         archiveList.appendChild(row);
@@ -1861,6 +2246,7 @@
       const modalCategory = document.getElementById('modal-category');
       const modalRole = document.getElementById('modal-role');
       const modalStack = document.getElementById('modal-stack');
+      const modalScope = document.getElementById('modal-scope');
       const modalHighlights = document.getElementById('modal-highlights');
       const modalClose = document.getElementById('modal-close');
 
@@ -1871,6 +2257,7 @@
         modalCategory.textContent = project.categoryLabel;
         modalRole.textContent = project.role;
         modalStack.textContent = project.stack;
+        modalScope.innerHTML = (project.scope || []).map((item) => `<li>${item}</li>`).join('');
         modalHighlights.textContent = project.highlights;
         modalVisual.className = `modal-visual ${project.theme}`;
         modalVisual.innerHTML = `
@@ -1922,96 +2309,241 @@
         plum:    { top: '#943078', mid: '#6b1f55', bot: '#3e1131', fog: '#6b1f55', exposure: 1.16 }
       };
 
-      function createStickerTexture(baseColor, accentColor, labelTop, labelBottom, badgeText) {
-        const c = document.createElement('canvas');
-        c.width = 1024;
-        c.height = 1024;
-        const ctx = c.getContext('2d');
+      /* Procedural Sky-Studio Environment Map for Bright Glossy 3D Reflections */
+      function createStudioEnvMap(renderer) {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        pmrem.compileEquirectangularShader();
+        const envScene = new THREE.Scene();
+        envScene.background = new THREE.Color(0xdaf3ff);
 
-        // Glossy rich gradient base
-        const grad = ctx.createLinearGradient(0, 0, 1024, 1024);
-        grad.addColorStop(0, baseColor);
-        grad.addColorStop(1, accentColor);
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, 1024, 1024);
+        const panelGeo = new THREE.PlaneGeometry(14, 14);
+        const topPanel = new THREE.Mesh(panelGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide }));
+        topPanel.position.set(0, 8, 0);
+        topPanel.rotation.x = Math.PI / 2;
+        envScene.add(topPanel);
 
-        // Subtle organic studio sheen noise
-        ctx.fillStyle = 'rgba(255,255,255,0.06)';
-        for (let i = 0; i < 6; i++) {
-          ctx.beginPath();
-          ctx.arc(Math.random() * 1024, Math.random() * 1024, 140 + Math.random() * 160, 0, Math.PI * 2);
-          ctx.fill();
-        }
+        const leftPanel = new THREE.Mesh(panelGeo, new THREE.MeshBasicMaterial({ color: 0x7dd3fc, side: THREE.DoubleSide }));
+        leftPanel.position.set(-9, 2, 4);
+        leftPanel.rotation.y = Math.PI / 2.5;
+        envScene.add(leftPanel);
 
-        // Bold vinyl sticker 1 (pill badge)
-        ctx.save();
-        ctx.translate(320, 440);
-        ctx.rotate(-0.14);
-        ctx.fillStyle = '#ffffff';
-        roundRect(ctx, -185, -72, 370, 144, 72);
-        ctx.fill();
-        ctx.fillStyle = '#102534';
-        roundRect(ctx, -170, -58, 340, 116, 58);
-        ctx.fill();
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '800 56px "Bricolage Grotesque", Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(labelTop, 0, 2);
-        ctx.restore();
+        const rightPanel = new THREE.Mesh(panelGeo, new THREE.MeshBasicMaterial({ color: 0xfff3c4, side: THREE.DoubleSide }));
+        rightPanel.position.set(9, 1, 4);
+        rightPanel.rotation.y = -Math.PI / 2.5;
+        envScene.add(rightPanel);
 
-        // Bold vinyl sticker 2 (yellow/white stamp)
-        ctx.save();
-        ctx.translate(720, 610);
-        ctx.rotate(0.18);
-        ctx.fillStyle = '#f8e654';
-        roundRect(ctx, -150, -64, 300, 128, 24);
-        ctx.fill();
-        ctx.strokeStyle = '#102534';
-        ctx.lineWidth = 10;
-        ctx.stroke();
-        ctx.fillStyle = '#102534';
-        ctx.font = '800 44px "Bricolage Grotesque", Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(labelBottom, 0, 2);
-        ctx.restore();
+        const bottomPanel = new THREE.Mesh(panelGeo, new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide }));
+        bottomPanel.position.set(0, -8, 0);
+        bottomPanel.rotation.x = -Math.PI / 2;
+        envScene.add(bottomPanel);
 
-        // Circular icon sticker 3
-        ctx.save();
-        ctx.translate(710, 290);
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.arc(0, 0, 74, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#102534';
-        ctx.beginPath();
-        ctx.arc(0, 0, 58, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#f8e654';
-        ctx.font = '800 34px "Bricolage Grotesque", Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(badgeText, 0, 2);
-        ctx.restore();
-
-        const tex = new THREE.CanvasTexture(c);
-        tex.anisotropy = 4;
-        return tex;
+        const rt = pmrem.fromScene(envScene, 0.04);
+        pmrem.dispose();
+        return rt.texture;
       }
 
-      function roundRect(ctx, x, y, w, h, r) {
-        ctx.beginPath();
-        ctx.moveTo(x + r, y);
-        ctx.lineTo(x + w - r, y);
-        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-        ctx.lineTo(x + w, y + h - r);
-        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-        ctx.lineTo(x + r, y + h);
-        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-        ctx.lineTo(x, y + r);
-        ctx.quadraticCurveTo(x, y, x + r, y);
-        ctx.closePath();
+      /* Convert sRGB brand hex to Linear for true vibrant saturation under sRGBEncoding */
+      function brandColor(hex) {
+        return new THREE.Color(hex).convertSRGBToLinear();
+      }
+
+      /* 3D Tech Symbol Builders — Authentic Brand Colors */
+      function buildCodeBracketsSymbol() {
+        const g = new THREE.Group();
+        const extrudeOpts = { depth: 0.24, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.05, bevelSegments: 5 };
+        // Official Laravel Red (#FF2D20) & PHP Indigo (#6C5CE7)
+        const laravelMat = new THREE.MeshPhysicalMaterial({
+          color: brandColor(0xff2d20), roughness: 0.18, metalness: 0.04, clearcoat: 1.0, clearcoatRoughness: 0.08, envMapIntensity: 0.35
+        });
+        const phpMat = new THREE.MeshPhysicalMaterial({
+          color: brandColor(0x5b46e8), roughness: 0.18, metalness: 0.06, clearcoat: 1.0, clearcoatRoughness: 0.08, envMapIntensity: 0.35
+        });
+
+        // Left chevron "<"
+        const leftShape = new THREE.Shape();
+        leftShape.moveTo(-0.22, 0.52);
+        leftShape.lineTo(-0.78, 0.0);
+        leftShape.lineTo(-0.22, -0.52);
+        leftShape.lineTo(-0.08, -0.37);
+        leftShape.lineTo(-0.48, 0.0);
+        leftShape.lineTo(-0.08, 0.37);
+        leftShape.closePath();
+        const leftMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(leftShape, extrudeOpts), laravelMat);
+        leftMesh.position.set(-0.18, 0, -0.12);
+        g.add(leftMesh);
+
+        // Right chevron ">"
+        const rightShape = new THREE.Shape();
+        rightShape.moveTo(0.22, 0.52);
+        rightShape.lineTo(0.78, 0.0);
+        rightShape.lineTo(0.22, -0.52);
+        rightShape.lineTo(0.08, -0.37);
+        rightShape.lineTo(0.48, 0.0);
+        rightShape.lineTo(0.08, 0.37);
+        rightShape.closePath();
+        const rightMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(rightShape, extrudeOpts), laravelMat);
+        rightMesh.position.set(0.18, 0, -0.12);
+        g.add(rightMesh);
+
+        // Center slash "/" (slightly thinner depth + clean horizontal spacing so zero Z-fighting)
+        const slashShape = new THREE.Shape();
+        slashShape.moveTo(0.06, 0.62);
+        slashShape.lineTo(0.2, 0.62);
+        slashShape.lineTo(-0.06, -0.62);
+        slashShape.lineTo(-0.2, -0.62);
+        slashShape.closePath();
+        const slashOpts = { depth: 0.2, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.04, bevelSegments: 5 };
+        const slashMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(slashShape, slashOpts), phpMat);
+        slashMesh.position.set(0, 0, -0.1);
+        g.add(slashMesh);
+
+        g.scale.setScalar(0.92);
+        return { core: g, orbits: [] };
+      }
+
+      function buildReactAtomSymbol() {
+        const g = new THREE.Group();
+        // Official React Cyan (#00D8FF) paired with Deep React Navy (#0A3D62) for crisp pop against sky
+        const nucleusMat = new THREE.MeshPhysicalMaterial({
+          color: brandColor(0x00d8ff), emissive: brandColor(0x0077b6), emissiveIntensity: 0.25,
+          roughness: 0.14, metalness: 0.06, clearcoat: 1.0, clearcoatRoughness: 0.06, envMapIntensity: 0.35
+        });
+        const ringMat = new THREE.MeshPhysicalMaterial({
+          color: brandColor(0x0a4d8c), emissive: brandColor(0x042442), emissiveIntensity: 0.2,
+          roughness: 0.16, metalness: 0.1, clearcoat: 1.0, clearcoatRoughness: 0.06, envMapIntensity: 0.35
+        });
+
+        const core = new THREE.Mesh(new THREE.SphereGeometry(0.23, 48, 48), nucleusMat);
+        g.add(core);
+
+        const orbits = [];
+        const angles = [0, Math.PI / 3, -Math.PI / 3];
+        angles.forEach((ang, i) => {
+          const ringPivot = new THREE.Group();
+          const ring = new THREE.Mesh(new THREE.TorusGeometry(0.76, 0.062, 24, 96), ringMat);
+          ring.scale.set(1.0, 0.42, 1.0);
+          ringPivot.rotation.z = ang;
+          ringPivot.rotation.x = 0.28 * (i - 1);
+          ringPivot.add(ring);
+          g.add(ringPivot);
+          orbits.push({ obj: ringPivot, sx: 0.002 * (i + 1), sy: 0.004, sz: 0.001 });
+        });
+
+        return { core: g, orbits };
+      }
+
+      function buildAiLayersSymbol() {
+        const g = new THREE.Group();
+        // Official CMS Brand Colors: WordPress Blue (#21759B), Shopify Green (#5E8E3E), Webflow Cobalt (#146EF5), AI Gold (#F59E0B)
+        const webflowMat = new THREE.MeshPhysicalMaterial({
+          color: brandColor(0x146ef5), roughness: 0.18, metalness: 0.04, clearcoat: 1.0, envMapIntensity: 0.35
+        });
+        const shopifyMat = new THREE.MeshPhysicalMaterial({
+          color: brandColor(0x5e8e3e), roughness: 0.18, metalness: 0.04, clearcoat: 1.0, envMapIntensity: 0.35
+        });
+        const wpMat = new THREE.MeshPhysicalMaterial({
+          color: brandColor(0x163a5f), roughness: 0.18, metalness: 0.06, clearcoat: 1.0, envMapIntensity: 0.35
+        });
+        const sparkMat = new THREE.MeshPhysicalMaterial({
+          color: brandColor(0xffb703), emissive: brandColor(0xd97706), emissiveIntensity: 0.25,
+          roughness: 0.14, metalness: 0.12, clearcoat: 1.0, envMapIntensity: 0.35
+        });
+
+        // 3 Isometric Stacked CMS / Architecture Layers
+        const plateShape = new THREE.Shape();
+        const s = 0.52, r = 0.12;
+        plateShape.moveTo(-s + r, -s);
+        plateShape.lineTo(s - r, -s);
+        plateShape.quadraticCurveTo(s, -s, s, -s + r);
+        plateShape.lineTo(s, s - r);
+        plateShape.quadraticCurveTo(s, s, s - r, s);
+        plateShape.lineTo(-s + r, s);
+        plateShape.quadraticCurveTo(-s, s, -s, s - r);
+        plateShape.lineTo(-s, -s + r);
+        plateShape.quadraticCurveTo(-s, -s, -s + r, -s);
+
+        const plateGeo = new THREE.ExtrudeGeometry(plateShape, {
+          depth: 0.08, bevelEnabled: true, bevelThickness: 0.025, bevelSize: 0.025, bevelSegments: 4
+        });
+        plateGeo.rotateX(Math.PI / 2);
+
+        [
+          { y: -0.34, mat: wpMat },
+          { y: -0.06, mat: shopifyMat },
+          { y: 0.22, mat: webflowMat }
+        ].forEach((p) => {
+          const m = new THREE.Mesh(plateGeo, p.mat);
+          m.position.y = p.y;
+          m.rotation.y = Math.PI / 4;
+          g.add(m);
+        });
+
+        // Floating 4-Point 3D AI Sparkle Star above the stack
+        const starShape = new THREE.Shape();
+        const outer = 0.32, inner = 0.09;
+        for (let i = 0; i < 8; i++) {
+          const rad = i % 2 === 0 ? outer : inner;
+          const a = (i * Math.PI) / 4;
+          const x = Math.cos(a) * rad, y = Math.sin(a) * rad;
+          if (i === 0) starShape.moveTo(x, y); else starShape.lineTo(x, y);
+        }
+        starShape.closePath();
+        const starGeo = new THREE.ExtrudeGeometry(starShape, {
+          depth: 0.08, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.02, bevelSegments: 4
+        });
+        starGeo.translate(0, 0, -0.04);
+        const star = new THREE.Mesh(starGeo, sparkMat);
+        star.position.set(0, 0.62, 0);
+        g.add(star);
+
+        g.rotation.x = 0.28;
+        return { core: g, orbits: [{ obj: star, sx: 0, sy: 0.018, sz: 0 }] };
+      }
+
+      function buildCrmNetworkSymbol() {
+        const g = new THREE.Group();
+        // Official HubSpot Orange (#FF5C35) + Salesforce Cloud Blue (#0070D2) + GHL Emerald (#10B981)
+        const hubspotMat = new THREE.MeshPhysicalMaterial({
+          color: brandColor(0xff5c35), emissive: brandColor(0x99260a), emissiveIntensity: 0.14,
+          roughness: 0.18, metalness: 0.04, clearcoat: 1.0, clearcoatRoughness: 0.08, envMapIntensity: 0.35
+        });
+        const salesforceMat = new THREE.MeshPhysicalMaterial({
+          color: brandColor(0x0070d2), roughness: 0.18, metalness: 0.06, clearcoat: 1.0, clearcoatRoughness: 0.08, envMapIntensity: 0.35
+        });
+        const ghlMat = new THREE.MeshPhysicalMaterial({
+          color: brandColor(0x059669), roughness: 0.18, metalness: 0.06, clearcoat: 1.0, clearcoatRoughness: 0.08, envMapIntensity: 0.35
+        });
+        const rodMat = new THREE.MeshPhysicalMaterial({
+          color: brandColor(0xe64822), roughness: 0.2, metalness: 0.08, clearcoat: 0.95, envMapIntensity: 0.32
+        });
+
+        // Central CRM Sprocket Ring (HubSpot Orange)
+        const centerRing = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.1, 24, 64), hubspotMat);
+        g.add(centerRing);
+
+        const nodes = [
+          { pos: [0.64, 0.36, 0.12],  mat: salesforceMat, r: 0.17 },
+          { pos: [-0.64, 0.34, -0.14],mat: hubspotMat,    r: 0.17 },
+          { pos: [0.08, -0.68, 0.18], mat: ghlMat,        r: 0.16 },
+          { pos: [0.44, -0.44, -0.42],mat: hubspotMat,    r: 0.14 },
+          { pos: [-0.42, -0.36, 0.44],mat: salesforceMat, r: 0.15 }
+        ];
+        const up = new THREE.Vector3(0, 1, 0);
+
+        nodes.forEach((n) => {
+          const target = new THREE.Vector3(...n.pos);
+          const len = target.length();
+          const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.044, len, 16), rodMat);
+          rod.position.copy(target).multiplyScalar(0.5);
+          rod.quaternion.setFromUnitVectors(up, target.clone().normalize());
+          g.add(rod);
+
+          const sat = new THREE.Mesh(new THREE.SphereGeometry(n.r, 32, 32), n.mat);
+          sat.position.copy(target);
+          g.add(sat);
+        });
+
+        return { core: g, orbits: [] };
       }
 
       function createCloudTexture() {
@@ -2044,22 +2576,25 @@
         renderer.setSize(window.innerWidth, window.innerHeight);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 0.96;
+        renderer.toneMappingExposure = 0.92;
         renderer.outputEncoding = THREE.sRGBEncoding;
 
-        // Studio Lights (Key, Fill, Rim, Sky Hemisphere)
-        const hemi = new THREE.HemisphereLight(0xeef9ff, 0x0f4c6b, 0.72);
+        // Real studio reflection environment map (balanced so brand colors stay rich & saturated)
+        scene.environment = createStudioEnvMap(renderer);
+
+        // Balanced Studio Lighting for Rich Brand Colors
+        const hemi = new THREE.HemisphereLight(0xf5fbff, 0x0b3954, 0.58);
         scene.add(hemi);
 
-        const keyLight = new THREE.DirectionalLight(0xfff6e5, 1.18);
+        const keyLight = new THREE.DirectionalLight(0xfffdf7, 0.98);
         keyLight.position.set(6, 9, 8);
         scene.add(keyLight);
 
-        const fillLight = new THREE.DirectionalLight(0xbbe9ff, 0.55);
-        fillLight.position.set(-8, 3, 5);
+        const fillLight = new THREE.DirectionalLight(0xcceeff, 0.45);
+        fillLight.position.set(-7, 3, 5);
         scene.add(fillLight);
 
-        const rimLight = new THREE.DirectionalLight(0xffffff, 0.7);
+        const rimLight = new THREE.DirectionalLight(0xffffff, 0.55);
         rimLight.position.set(0, -6, -8);
         scene.add(rimLight);
 
@@ -2086,80 +2621,38 @@
         }
         scene.add(cloudGroup);
 
-        // Hero 2x2 Floating Glossy Sculptures
+        // Hero 2x2 Floating 3D Tech Symbol Sculptures
         heroGroup = new THREE.Group();
         scene.add(heroGroup);
 
-        const configs = [
-          {
-            name: 'Laravel & PHP',
-            pos: [-0.95, 0.88, 0.12],
-            geo: new THREE.TorusKnotGeometry(0.48, 0.18, 140, 28, 2, 3),
-            tex: createStickerTexture('#f5b700', '#d97706', 'LARAVEL', 'PHP 8', '12+'),
-            rot: [0.35, -0.4, 0.2]
-          },
-          {
-            name: 'React & UI',
-            pos: [0.95, 0.88, -0.08],
-            geo: new THREE.SphereGeometry(0.68, 64, 64),
-            tex: createStickerTexture('#e03131', '#9b1c1c', 'REACT', 'WEBGL', 'UI'),
-            rot: [0.15, -0.6, -0.15],
-            scale: [1.06, 0.92, 1.04]
-          },
-          {
-            name: 'WordPress & CMS',
-            pos: [-0.95, -0.84, 0.18],
-            geo: new THREE.IcosahedronGeometry(0.7, 3),
-            tex: createStickerTexture('#1c7ed6', '#1864ab', 'WORDPRESS', 'CMS', 'WP'),
-            rot: [-0.2, 0.45, 0.1]
-          },
-          {
-            name: 'Shopify & E-Com',
-            pos: [0.95, -0.84, 0.05],
-            geo: new THREE.BoxGeometry(1.12, 1.12, 1.12, 12, 12, 12),
-            tex: createStickerTexture('#5c940d', '#2b6a08', 'SHOPIFY', 'E-COM', 'PRO'),
-            rot: [0.25, -0.5, 0.12],
-            bevel: true
-          }
+        const symbolSpecs = [
+          { name: 'Code Brackets < />', pos: [-1.02, 0.92, 0.14], build: buildCodeBracketsSymbol, rot: [0.1, 0.28, -0.04] },
+          { name: 'React Atom',         pos: [1.02, 0.92, -0.06], build: buildReactAtomSymbol,    rot: [0.12, -0.22, 0.05] },
+          { name: 'AI & CMS Layers',    pos: [-1.02, -0.88, 0.16], build: buildAiLayersSymbol,    rot: [0.22, 0.25, 0.0] },
+          { name: 'CRM Integration Hub',pos: [1.02, -0.88, 0.06], build: buildCrmNetworkSymbol,   rot: [0.14, -0.28, 0.04] }
         ];
 
-        configs.forEach((cfg, idx) => {
-          // Soften cube corners slightly for Maya Bennett's glossy rounded-apple-cube feel
-          if (cfg.bevel) {
-            const posAttr = cfg.geo.attributes.position;
-            const v = new THREE.Vector3();
-            for (let i = 0; i < posAttr.count; i++) {
-              v.fromBufferAttribute(posAttr, i);
-              const len = v.length();
-              v.lerp(v.clone().normalize().multiplyScalar(0.8), 0.28);
-              posAttr.setXYZ(i, v.x, v.y, v.z);
-            }
-            cfg.geo.computeVertexNormals();
-          }
+        symbolSpecs.forEach((spec, idx) => {
+          const group = new THREE.Group();
+          group.position.set(...spec.pos);
 
-          const mat = new THREE.MeshPhysicalMaterial({
-            map: cfg.tex,
-            roughness: 0.16,
-            metalness: 0.04,
-            clearcoat: 1.0,
-            clearcoatRoughness: 0.08,
-            reflectivity: 0.9
-          });
+          const built = spec.build();
+          built.core.rotation.set(...spec.rot);
+          group.add(built.core);
 
-          const mesh = new THREE.Mesh(cfg.geo, mat);
-          mesh.position.set(...cfg.pos);
-          mesh.rotation.set(...cfg.rot);
-          if (cfg.scale) mesh.scale.set(...cfg.scale);
-          mesh.userData = {
+          group.userData = {
             index: idx,
-            baseY: cfg.pos[1],
+            core: built.core,
+            orbits: built.orbits || [],
+            baseY: spec.pos[1],
+            baseScale: [1, 1, 1],
             phase: idx * 1.45,
             velX: 0,
             velY: 0,
             isDragging: false
           };
-          heroGroup.add(mesh);
-          sculptures.push(mesh);
+          heroGroup.add(group);
+          sculptures.push(group);
         });
 
         setupPointerDrag();
@@ -2183,9 +2676,11 @@
         canvas.addEventListener('pointerdown', (e) => {
           updatePointer(e);
           raycaster.setFromCamera(pointer, camera);
-          const hits = raycaster.intersectObjects(sculptures, false);
+          const hits = raycaster.intersectObjects(sculptures, true);
           if (hits.length > 0) {
-            activeMesh = hits[0].object;
+            let obj = hits[0].object;
+            while (obj.parent && obj.parent !== heroGroup) obj = obj.parent;
+            activeMesh = obj;
             activeMesh.userData.isDragging = true;
             lastX = e.clientX;
             lastY = e.clientY;
@@ -2198,8 +2693,8 @@
           if (!activeMesh) return;
           const dx = e.clientX - lastX;
           const dy = e.clientY - lastY;
-          activeMesh.rotation.y += dx * 0.012;
-          activeMesh.rotation.x += dy * 0.012;
+          activeMesh.userData.core.rotation.y += dx * 0.012;
+          activeMesh.userData.core.rotation.x += dy * 0.012;
           activeMesh.userData.velY = dx * 0.008;
           activeMesh.userData.velX = dy * 0.008;
           lastX = e.clientX;
@@ -2222,7 +2717,7 @@
       const camGoalPos = new THREE.Vector3(0, 0.08, 10.8);
       const camGoalLook = new THREE.Vector3(0, 0, 0);
 
-      const KEYFRAMES = [
+      const DESKTOP_KEYFRAMES = [
         { pos: [0, 0.08, 10.8],   look: [0, 0, 0] },          // Frame 000: Full 2x2 Home
         { pos: [0.2, 0.92, 3.8],  look: [-0.82, 0.85, 0] },   // Frame 060: Sculpture 1 (Leadership)
         { pos: [-0.2, 0.9, 3.7],  look: [0.82, 0.85, 0] },    // Frame 120: Sculpture 2 (CMS & E-Com)
@@ -2230,6 +2725,36 @@
         { pos: [-0.25, -0.82, 3.8],look: [0.82, -0.82, 0] },  // Frame 240: Sculpture 4 (Consulting)
         { pos: [0.9, 0.1, 9.6],   look: [-0.35, 0, 0] }       // Frame 300: Zoom out Practice
       ];
+
+      // Portrait / Mobile Keyframes: keep 3D sculptures centered in the upper sky window above cards
+      const MOBILE_KEYFRAMES = [
+        { pos: [0, -0.35, 13.5],  look: [0, -0.35, 0] },      // Frame 000: Full 2x2 visible in hero spacer
+        { pos: [-0.95, 0.25, 5.8],look: [-0.95, 0.35, 0] },   // Frame 060: Sculpture 1 framed upper center
+        { pos: [0.95, 0.25, 5.8], look: [0.95, 0.35, 0] },    // Frame 120: Sculpture 2 framed upper center
+        { pos: [-0.95, -1.4, 5.8],look: [-0.95, -1.35, 0] },  // Frame 180: Sculpture 3 framed upper center
+        { pos: [0.95, -1.4, 5.8], look: [0.95, -1.35, 0] },   // Frame 240: Sculpture 4 framed upper center
+        { pos: [0, -0.9, 13.2],   look: [0, -0.85, 0] }       // Frame 300: Zoom out above practice panel
+      ];
+
+      function getActiveKeyframes() {
+        return window.innerWidth <= 980 ? MOBILE_KEYFRAMES : DESKTOP_KEYFRAMES;
+      }
+
+      // Mobile Navigation Drawer
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const mobileDrawerClose = document.getElementById('mobile-drawer-close');
+      function toggleMobileMenu(force) {
+        const open = typeof force === 'boolean' ? force : !mobileDrawer.classList.contains('is-open');
+        mobileDrawer.classList.toggle('is-open', open);
+        mobileDrawer.setAttribute('aria-hidden', String(!open));
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      }
+      mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+      mobileDrawerClose.addEventListener('click', () => toggleMobileMenu(false));
+      mobileDrawer.querySelectorAll('a').forEach((a) => {
+        a.addEventListener('click', () => toggleMobileMenu(false));
+      });
 
       function setupScrollCamera() {
         const storyEl = document.getElementById('story');
@@ -2249,14 +2774,15 @@
           const frameNum = Math.round(rawProgress * 300);
           frameIndicator.textContent = `FRAME ${String(frameNum).padStart(3, '0')}`;
 
-          // Interpolate camera between 6 keyframes
-          const scaled = rawProgress * (KEYFRAMES.length - 1);
-          const idx = Math.min(KEYFRAMES.length - 2, Math.floor(scaled));
+          // Interpolate camera between 6 keyframes (responsive desktop/mobile)
+          const activeKF = getActiveKeyframes();
+          const scaled = rawProgress * (activeKF.length - 1);
+          const idx = Math.min(activeKF.length - 2, Math.floor(scaled));
           const t = scaled - idx;
           const easeT = t * t * (3 - 2 * t);
 
-          const k0 = KEYFRAMES[idx];
-          const k1 = KEYFRAMES[idx + 1];
+          const k0 = activeKF[idx];
+          const k1 = activeKF[idx + 1];
           camGoalPos.set(
             k0.pos[0] + (k1.pos[0] - k0.pos[0]) * easeT,
             k0.pos[1] + (k1.pos[1] - k0.pos[1]) * easeT,
@@ -2297,15 +2823,27 @@
         camTarget.lerp(camGoalLook, 0.065);
         camera.lookAt(camTarget);
 
-        // Gentle floating + drag inertia for each sculpture
-        sculptures.forEach((m) => {
-          const u = m.userData;
+        // Gentle floating + liquid-morphism breathing + orbital rings + drag inertia
+        sculptures.forEach((g) => {
+          const u = g.userData;
           if (!reducedMotion) {
-            m.position.y = u.baseY + Math.sin(t * 1.15 + u.phase) * 0.11;
+            g.position.y = u.baseY + Math.sin(t * 1.15 + u.phase) * 0.11;
+            const bs = u.baseScale || [1, 1, 1];
+            const mx = 1 + Math.sin(t * 1.6 + u.phase) * 0.025;
+            const my = 1 + Math.cos(t * 1.4 + u.phase) * 0.025;
+            const mz = 1 + Math.sin(t * 1.5 + u.phase + 1.1) * 0.02;
+            u.core.scale.set(bs[0] * mx, bs[1] * my, bs[2] * mz);
+            if (u.orbits) {
+              u.orbits.forEach((o) => {
+                o.obj.rotation.x += o.sx * spinMultiplier;
+                o.obj.rotation.y += o.sy * spinMultiplier;
+                o.obj.rotation.z += o.sz * spinMultiplier;
+              });
+            }
           }
           if (!u.isDragging) {
-            m.rotation.y += u.velY + (reducedMotion ? 0 : 0.0035 * spinMultiplier);
-            m.rotation.x += u.velX;
+            u.core.rotation.y += u.velY + (reducedMotion ? 0 : 0.0035 * spinMultiplier);
+            u.core.rotation.x += u.velX;
             u.velX *= 0.93;
             u.velY *= 0.93;
           }
@@ -2327,6 +2865,7 @@
         camera.aspect = window.innerWidth / window.innerHeight;
         camera.updateProjectionMatrix();
         renderer.setSize(window.innerWidth, window.innerHeight);
+        window.dispatchEvent(new Event('scroll'));
       });
 
       /* =========================================================
